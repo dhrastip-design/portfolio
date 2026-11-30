@@ -1,6 +1,6 @@
-# Hi, I'm (your name) 👋
+# Hi, I'm Dhrasti Patel 👋
 
-**(Your major) student · Future data analyst**
+**Finance and Fintech student · Future data analyst**
 
 <!-- Mission 3: put your photo on the line below. -->
 (Your photo goes here.)
@@ -8,7 +8,7 @@
 ## About me
 
 <!-- Mission 1: replace the line below with 2 or 3 sentences about you. -->
-(Write two or three sentences about yourself: what you study, what you enjoy, and the job you would like one day.)
+I am a double major student at the university of Delaware studying Fintech and Finance the Lerner business school. I am originally from Princeton, NJ. I have 1 younger sister that goes to Rutgers in NJ. In my free time i like to hangout with friends, draw and watch TV. In the future, I want to be a financial advisor.
 
 ## My skills
 
@@ -16,11 +16,11 @@
 
 | Skill | My level (1–5) |
 | --- | --- |
-| Excel | 3 |
-| Python | 1 |
+| Excel | 4 |
+| Python | 2 |
 | Data visualization | 2 |
-| Machine learning | 1 |
-| Presenting to a team | 3 |
+| Machine learning | 3 |
+| Presenting to a team |4|
 
 ## My projects
 
