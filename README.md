@@ -30,4 +30,4 @@ I am a double major student at the university of Delaware studying Fintech and F
 
 ## Contact
 
-- LinkedIn: (paste your LinkedIn link here, or delete this line)
+- LinkedIn: www.linkedin.com/in/dhrasti-patel-ud
