@@ -22,6 +22,7 @@ I am a double major student at the university of Delaware studying Fintech and F
 | Data visualization | 2 |
 | Machine learning | 3 |
 | Presenting to a team |4|
+
 ## My projects
 
 <!-- Mission 2: this link works once you create projects/project-1.md -->
