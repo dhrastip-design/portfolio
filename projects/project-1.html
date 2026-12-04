@@ -1,0 +1,238 @@
+# Predicting Which Customers Will Leave
+
+**The business question:** Which SignalBay Wireless customers are likely to cancel?
+
+**The data:** 2,400 practice customers with their contract, monthly charge and support calls.
+
+**What I did:** I trained a decision tree in Python to sort customers into "stay" and "leave".
+
+**What I found:** Customers on month-to-month contracts who call support often are the most likely to leave.
+
+**Why it matters:** The company can call these customers first and fix their problems before they cancel.
+
+**Tools:** Python, pandas, scikit-learn
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Predicting Which Customers Will Leave | Dhrasti Patel</title>
+
+<style>
+:root {
+  --navy: #20394b;
+  --sage: #8ba596;
+  --background: #f5f6f4;
+  --white: #fff;
+  --text: #26343d;
+  --muted: #687681;
+  --line: #e2e7e4;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+.wrap {
+  width: min(1000px, 90%);
+  margin: auto;
+}
+
+header {
+  padding: 25px 0 70px;
+  background: linear-gradient(135deg, #eef2ee, #f8f8f5);
+}
+
+.back-link {
+  display: inline-block;
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 58px;
+}
+
+.back-link:hover { color: #668071; }
+
+.eyebrow {
+  color: #668071;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 0 0 17px;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(43px, 7vw, 76px);
+  line-height: 1.08;
+  color: var(--navy);
+  font-weight: normal;
+  letter-spacing: -1.5px;
+  max-width: 800px;
+  margin: 0 0 20px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 660px;
+  margin: 0;
+}
+
+main { padding: 58px 0 80px; }
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 8px 30px rgba(31,52,64,.035);
+}
+
+.card h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 27px;
+  color: var(--navy);
+  margin: 0 0 12px;
+}
+
+.card p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 15px;
+}
+
+.section-label {
+  color: var(--sage);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.detail-card { margin-top: 20px; }
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.tool-tag {
+  display: inline-block;
+  background: #edf2ee;
+  color: #455c50;
+  border: 1px solid #e1e9e2;
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 28px 15px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  header { padding-bottom: 52px; }
+  .back-link { margin-bottom: 42px; }
+  main { padding-top: 35px; }
+  .intro { grid-template-columns: 1fr; }
+  .card { padding: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="back-link" href="../index.html">← Back to my portfolio</a>
+
+    <p class="eyebrow">Project · Customer Analytics</p>
+
+    <h1>Predicting Which Customers Will Leave</h1>
+
+    <p class="subtitle">
+      Using customer data and a decision tree to identify SignalBay Wireless customers who are likely to cancel.
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="intro">
+
+    <article class="card">
+      <div class="section-label">01 / Business question</div>
+      <h2>What were we trying to answer?</h2>
+      <p>Which SignalBay Wireless customers are likely to cancel?</p>
+    </article>
+
+    <article class="card">
+      <div class="section-label">02 / What I did</div>
+      <h2>My approach</h2>
+      <p>I trained a decision tree in Python to sort customers into "stay" and "leave".</p>
+    </article>
+
+  </div>
+
+  <article class="card detail-card">
+    <div class="section-label">03 / The data</div>
+    <h2>Customer information</h2>
+    <p>2,400 practice customers with their contract, monthly charge and support calls.</p>
+  </article>
+
+  <article class="card detail-card">
+    <div class="section-label">04 / What I found</div>
+    <h2>Key finding</h2>
+    <p>Customers on month-to-month contracts who call support often are the most likely to leave.</p>
+  </article>
+
+  <article class="card detail-card">
+    <div class="section-label">05 / Why it matters</div>
+    <h2>Business impact</h2>
+    <p>The company can call these customers first and fix their problems before they cancel.</p>
+  </article>
+
+  <article class="card detail-card">
+    <div class="section-label">06 / Tools</div>
+    <h2>Tools used</h2>
+
+    <div class="tools">
+      <span class="tool-tag">Python</span>
+      <span class="tool-tag">pandas</span>
+      <span class="tool-tag">scikit-learn</span>
+    </div>
+  </article>
+
+</main>
+
+<footer>
+  Dhrasti Patel · Project Portfolio
+</footer>
+
+</body>
+</html>
