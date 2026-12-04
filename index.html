@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhrasti Patel | Portfolio</title>
+
+<style>
+:root {
+  --navy: #20394b;
+  --sage: #8ba596;
+  --background: #f5f6f4;
+  --white: #fff;
+  --text: #26343d;
+  --muted: #687681;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+.wrap {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+
+header {
+  padding: 25px 0 75px;
+  background: linear-gradient(135deg, #eef2ee, #f8f8f5);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 65px;
+}
+
+.brand {
+  font-weight: bold;
+  font-size: 22px;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.eyebrow {
+  color: #668071;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(55px, 8vw, 90px);
+  line-height: 1;
+  color: var(--navy);
+  font-weight: normal;
+  margin: 20px 0;
+}
+
+.headline {
+  font-size: 20px;
+  color: var(--muted);
+}
+
+.portrait {
+  width: 100%;
+  max-width: 390px;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: 180px 180px 12px 12px;
+  box-shadow: 0 18px 50px rgba(31,52,64,.1);
+}
+
+section {
+  padding: 65px 0;
+  border-bottom: 1px solid #e2e7e4;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 38px;
+  color: var(--navy);
+  margin-top: 0;
+}
+
+.section-label {
+  color: var(--sage);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.about {
+  max-width: 780px;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 35px;
+  padding: 27px 0;
+  border-top: 1px solid #e2e7e4;
+}
+
+.date {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.entry h3 {
+  margin: 0;
+  color: var(--navy);
+}
+
+.company {
+  color: var(--sage);
+  margin-bottom: 10px;
+}
+
+ul {
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+li { margin-bottom: 8px; }
+
+.education-card, .skill-group, .project-card {
+  background: var(--white);
+  border: 1px solid #e2e7e4;
+  border-radius: 14px;
+  padding: 25px;
+}
+
+.education-card h3 {
+  color: var(--navy);
+}
+
+.muted { color: var(--muted); }
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.skill-group h3 {
+  color: var(--navy);
+  margin-top: 0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.tag {
+  background: #edf2ee;
+  color: #455c50;
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-size: 13px;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.project-card {
+  text-decoration: none;
+  transition: .2s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(31,52,64,.1);
+}
+
+.project-card h3 {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  color: var(--navy);
+}
+
+.project-card p { color: var(--muted); }
+
+.project-number {
+  color: var(--sage);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.contact {
+  background: var(--navy);
+  color: white;
+  border-radius: 15px;
+  padding: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.contact h2 { color: white; }
+
+.linkedin {
+  background: #e4ece6;
+  color: var(--navy);
+  padding: 12px 22px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width: 750px) {
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 40px;
+  }
+
+  .nav-links { gap: 12px; }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait { max-width: 320px; }
+
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .skill-groups, .projects {
+    grid-template-columns: 1fr;
+  }
+
+  .contact {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="wrap">
+
+<nav>
+<a class="brand" href="#">DP.</a>
+<div class="nav-links">
+<a href="#about">About</a>
+<a href="#experience">Experience</a>
+<a href="#education">Education</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<div class="hero">
+<div>
+<p class="eyebrow">Finance | Financial Technology | Analytics</p>
+<h1>Dhrasti<br>Patel</h1>
+<p class="headline">
+Finance & Financial Technology student focused on financial analysis,
+data-driven insights, and AI-powered financial workflows.
+</p>
+<p class="muted">University of Delaware | Class of 2027</p>
+</div>
+
+<img class="portrait" src="Dhrasti-Patel.png" alt="Dhrasti Patel">
+</div>
+
+</div>
+</header>
+
+<main class="wrap">
+
+<section id="about">
+<p class="section-label">01 / About Me</p>
+<h2>Turning financial data into clear insights.</h2>
+<p class="about">
+I am pursuing degrees in Finance and Financial Technology at the
+University of Delaware, with coursework in finance, banking,
+financial planning, and wealth management. Through internships,
+I have supported financial reporting, forecasting, reconciliations,
+and client reporting while developing AI-powered tools and financial
+models to improve analytical workflows.
+</p>
+</section>
+
+<section id="experience">
+<p class="section-label">02 / Experience</p>
+<h2>Professional Experience</h2>
+
+<div class="entry">
+<div class="date">June 2026 – August 2026<br>Plainsboro, NJ</div>
+<div>
+<h3>Financial AI Development Intern</h3>
+<div class="company">OMNI360 Advisors LLC</div>
+<ul>
+<li>Engineered an AI-powered financial reporting platform converting 1,000+ lines of QuickBooks data into financial statements, KPI dashboards, and MTD/YTD analyses, reducing reporting time by 90%.</li>
+<li>Developed tax planning and Roth conversion models incorporating federal/state tax laws, inflation assumptions, and multi-year scenarios.</li>
+<li>Created dynamic Excel financial models with 100+ formulas and scenario analysis to project after-tax cash flows across multiple business entities.</li>
+<li>Automated financial workflows using Claude AI, Python, and Excel, improving reporting accuracy and analytical efficiency.</li>
+</ul>
+</div>
+</div>
+
+<div class="entry">
+<div class="date">February 2026 – June 2026<br>Newark, DE</div>
+<div>
+<h3>Finance Intern</h3>
+<div class="company">4Wealth Financial Group</div>
+<ul>
+<li>Supported budgeting, forecasting, financial reporting, and account reconciliations using Excel for advisors managing 3 client portfolios.</li>
+<li>Assisted in analyzing financial data and preparing client reports.</li>
+<li>Improved reporting accuracy through detailed reconciliation and validation of financial information.</li>
+</ul>
+</div>
+</div>
+
+<div class="entry">
+<div class="date">May 2025 – August 2025<br>Princeton, NJ</div>
+<div>
+<h3>Assistant Account Management Intern</h3>
+<div class="company">Webcrome Software</div>
+<ul>
+<li>Supported budgeting, forecasting, financial reporting, and account reconciliations using Excel for advisors managing multiple client portfolios.</li>
+<li>Assisted in analyzing financial data and preparing client reports.</li>
+<li>Improved reporting accuracy through detailed reconciliation and validation of financial information.</li>
+</ul>
+</div>
+</div>
+
+<div class="entry">
+<div class="date">January 2024 – March 2025<br>Newark, DE</div>
+<div>
+<h3>Office Management</h3>
+<div class="company">Caffe Gelato</div>
+<ul>
+<li>Managed purchasing, invoicing, and financial records for 200+ corporate and private events, ensuring accurate budgeting and expense tracking.</li>
+<li>Coordinated vendor payments and purchase orders while maintaining organized financial documentation.</li>
+</ul>
+</div>
+</div>
+
+<div class="entry">
+<div class="date">August 2023 – August 2024<br>Newark, DE</div>
+<div>
+<h3>Social Media Intern</h3>
+<div class="company">University of Delaware</div>
+<ul>
+<li>Promoted and managed campus events across multiple social media platforms.</li>
+<li>Evaluated audience engagement metrics to maximize outreach and content strategy.</li>
+</ul>
+</div>
+</div>
+
+<div class="entry">
+<div class="date">October 2025 – Present<br>Newark, DE</div>
+<div>
+<h3>Mentee</h3>
+<div class="company">Lerner Mentorship Program</div>
+<ul>
+<li>Selected for a competitive mentorship program connecting students with professionals with 10+ years of industry experience.</li>
+<li>Attend networking events and workshops on business strategy, corporate finance, and financial strategies.</li>
+<li>Engage in one-on-one mentoring focused on professional development and career advancement.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="education">
+<p class="section-label">03 / Education</p>
+<h2>Education</h2>
+
+<div class="education-card">
+<h3>University of Delaware</h3>
+<p>Bachelor of Science, Finance</p>
+<p>Bachelor of Science, Financial Technology</p>
+<p class="muted">Lerner College of Business & Economics<br>
+Newark, DE | Expected May 2027</p>
+<p class="muted"><strong>Relevant Coursework:</strong> Banking and Monetary Policy, Principles of Finance, MIS, Financial Planning, Wealth Management.</p>
+</div>
+</section>
+
+<section id="skills">
+<p class="section-label">04 / Skills</p>
+<h2>Skills & Certifications</h2>
+
+<div class="skill-groups">
+
+<div class="skill-group">
+<h3>Programming & AI</h3>
+<div class="tags">
+<span class="tag">Python</span>
+<span class="tag">Java</span>
+<span class="tag">Claude</span>
+<span class="tag">Claude Co-work</span>
+<span class="tag">ChatGPT</span>
+<span class="tag">R-Studio</span>
+</div>
+</div>
+
+<div class="skill-group">
+<h3>Financial & Data</h3>
+<div class="tags">
+<span class="tag">Microsoft Excel</span>
+<span class="tag">Tableau</span>
+<span class="tag">Access</span>
+<span class="tag">Microsoft Office Suite</span>
+<span class="tag">PowerPoint</span>
+<span class="tag">Holistiplan</span>
+<span class="tag">QuickBooks</span>
+</div>
+</div>
+
+<div class="skill-group">
+<h3>Languages</h3>
+<div class="tags">
+<span class="tag">Gujarati – Fluent</span>
+<span class="tag">Spanish – Proficient</span>
+</div>
+</div>
+
+<div class="skill-group">
+<h3>Certifications & Learning</h3>
+<div class="tags">
+<span class="tag">FINRA SIE Exam – In Progress</span>
+<span class="tag">Bloomberg Finance Fundamentals</span>
+<span class="tag">Bloomberg Spreadsheet Analysis (BQL)</span>
+<span class="tag">Anthropic Claude Code</span>
+<span class="tag">Claude Code in Action</span>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="projects">
+<p class="section-label">05 / My Projects</p>
+<h2>Selected Projects</h2>
+
+<div class="projects">
+
+<a class="project-card" href="projects/project-1.html">
+<span class="project-number">PROJECT 01</span>
+<h3>My First Project</h3>
+<p>Explore the project.</p>
+</a>
+
+<a class="project-card" href="projects/project-2.html">
+<span class="project-number">PROJECT 02</span>
+<h3>My Second Project</h3>
+<p>Explore the project.</p>
+</a>
+
+</div>
+</section>
+
+<section id="contact">
+<div class="contact">
+<div>
+<p class="section-label">06 / Contact</p>
+<h2>Let's Connect.</h2>
+<p>Find me on LinkedIn.</p>
+</div>
+
+<a class="linkedin" href="https://www.linkedin.com/"
+target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+</div>
+</section>
+
+</main>
+
+<footer>
+Dhrasti Patel | University of Delaware | 2027
+</footer>
+
+</body>
+</html>
